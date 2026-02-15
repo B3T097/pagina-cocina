@@ -9,7 +9,8 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f9f9f9;
     color: #333;
-    overflow-x: hidden; /* Evitar scroll horizontal al abrir menú */
+    overflow-x: hidden;
+    /* Evitar scroll horizontal al abrir menú */
 }
 
 .template-grid {
@@ -115,20 +116,23 @@ header {
 .nav {
     display: flex;
     flex-direction: column;
-    position: fixed; /* Fixed para que cubra la altura completa y se mantenga al hacer scroll */
+    position: fixed;
+    /* Fixed para que cubra la altura completa y se mantenga al hacer scroll */
     top: 0;
-    left: -280px; /* Oculto por defecto */
+    left: -280px;
+    /* Oculto por defecto */
     background-color: white;
     height: 100vh;
     width: 280px;
     padding: 20px;
     z-index: 1000;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
     transition: left 0.3s ease-in-out;
 }
 
 .nav.active {
-    left: 0; /* Mostrar al activar */
+    left: 0;
+    /* Mostrar al activar */
 }
 
 /* Botón de cierre (X) */
@@ -151,23 +155,25 @@ header {
 }
 
 .close:hover {
-    background-color: #e74c3c; /* Rojo suave para indicar cierre */
+    background-color: #e74c3c;
+    /* Rojo suave para indicar cierre */
     color: white;
 }
 
-.nav > ul {
+.nav>ul {
     display: flex;
     flex-direction: column;
     gap: 10px;
     list-style: none;
-    margin-top: 60px; /* Espacio para el botón de cierre */
+    margin-top: 60px;
+    /* Espacio para el botón de cierre */
 }
 
-.nav > ul > li {
+.nav>ul>li {
     width: 100%;
 }
 
-.nav > ul > li > a {
+.nav>ul>li>a {
     display: block;
     text-decoration: none;
     color: #333;
@@ -177,7 +183,7 @@ header {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.nav > ul > li > a:hover {
+.nav>ul>li>a:hover {
     background-color: #f8f9fa;
     color: #e67e22;
 }
@@ -222,13 +228,46 @@ header {
     .buscador input {
         width: 100%;
     }
-    
+
     .nav {
-        width: 100%; /* Menú pantalla completa en móviles muy pequeños si se desea, o mantener 280px */
+        width: 100%;
+        /* Menú pantalla completa en móviles muy pequeños si se desea, o mantener 280px */
         left: -100%;
     }
-    
+
     .nav.active {
         left: 0;
     }
+}
+
+.destacados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    justify-items: center;
+}
+
+.title-section{
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.card-body {
+    border: 3px solid #cecece;
+    border-radius: 15px;
+    padding: 10px;
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    max-width: 300px;
+}
+
+.card-body:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease-in-out;
 }
