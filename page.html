@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagina de cocina</title>
+    <style>
+        body {
+            margin: 0;
+            padding-top: 80px;
+            /* Espacio para el menú fijo */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #cea991;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            box-sizing: border-box;
+        }
+
+        nav li {
+            display: flex;
+            align-items: center;
+        }
+
+        nav li img {
+            height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        nav li img:hover {
+            transform: scale(1.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            background-color: white;
+            color: #cea991;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 0;
+            }
+
+            nav {
+                position: relative;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+        }
+    </style>
+    <style>
+        .destacados {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .destacados {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 425px) {
+            .destacados {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .carta {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carta:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .carta:hover .image img {
+            transform: scale(1.05);
+        }
+
+        .titulo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 20px 20px 10px;
+        }
+
+        .descripcion {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin: 0 20px 25px;
+        }
+    </style>
+    <style>
+        /* Título de Sección */
+        .titulo-seccion {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .titulo-seccion h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #2c3e50;
+            margin: 0;
+            display: inline-block;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #cea991;
+        }
+
+        /* Layout Principal */
+        .recetas {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            width: 100%;
+            margin-bottom: 60px;
+            align-items: start;
+        }
+
+        /* Panel Izquierdo (Receta Detalle) */
+        .interior-receta {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 100px;
+        }
+
+        /* Mover imagen arriba usando Flexbox order */
+        .interior-receta .imagen {
+            order: -1;
+            margin-bottom: 20px;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .interior-receta .imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .interior-receta:hover .imagen img {
+            transform: scale(1.05);
+        }
+
+        .titulo-receta h2 {
+            font-size: 1.8rem;
+            color: #cea991;
+            margin: 0 0 10px;
+        }
+
+        .tiempo p {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .ingredientes {
+            background-color: #fcfcfc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .ingredientes h3 {
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .ingredientes ul {
+            padding-left: 20px;
+            margin: 0;
+            color: #555;
+        }
+
+        .ingredientes li {
+            margin-bottom: 8px;
+        }
+
+        .descripcion-receta p {
+            line-height: 1.6;
+            color: #666;
+            margin: 0;
+        }
+
+        /* Lista Derecha (Grid de cartas) */
+        .lista-recetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Responsividad */
+        @media (max-width: 900px) {
+            .recetas {
+                grid-template-columns: 1fr;
+            }
+            
+            .interior-receta {
+                position: static;
+                margin-bottom: 40px;
+            }
+
+            .interior-receta .imagen {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><img src="imagenes/logo.png" alt="logo" width="50px"></li>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Recetas</a></li>
+            <li><a href="#">Ingredientes</a></li>
+            <li><a href="#">Contacto</a></li>
+        </ul>
+    </nav>
+    <div class="page">
+        <section class="destacados">
+            <div class="carta">
+                <div class="image">
+                    <img src="imagenes/agua de horchata.jpg">
+                </div>
+                <div class="titulo">
+                    Agua de horchata
+                </div>
+                <div class="descripcion">
+                    Horchata es una bebida alcohólica originaria de la región de la Horcha en la provincia de Mendoza,
+                    Argentina. Es una bebida alcohólica originaria de la región de la Horcha en la provincia de Mendoza,
+                    Argentina.
+                </div>
+            </div>
+            <div class="carta">
+                <div class="image">
+                    <img src="imagenes/enchiladas suizas.jpg">
+                </div>
+                <div class="titulo">
+                    Enchiladas suizas
+                </div>
+                <div class="descripcion">
+                    Enchiladas suizas son una deliciosa comida originaria de la región de la Horcha en la provincia de
+                    Mendoza, Argentina. Consiste en tortillas de maíz rellenas de carne, verduras y salsa de tomate.
+                </div>
+            </div>
+            <div class="carta">
+                <div class="image">
+                    <img src="imagenes/Spaghetti a la boloñesa.jpeg">
+                </div>
+                <div class="titulo">
+                    Spaghetti a la boloñesa
+                </div>
+                <div class="descripcion">
+                    Spaghetti a la boloñesa es una deliciosa receta de pasta originaria de la región de la Horcha en la
+                    provincia de Mendoza, Argentina. Consiste en spaghetti cocido al dente y servido con una salsa
+                    boloñesa cremosa.
+                </div>
+            </div>
+        </section>
+        <div class="titulo-seccion">
+            <h2>Todas las recetas</h2>
+        </div>
+        <section class="recetas">
+            <div class="interior-receta">
+                <div class="titulo-receta">
+                    <h2>Agua de horchata</h2>
+                </div>
+                <div class="tiempo">
+                    <p>
+                        Tiempo de preparación: 40 minutos
+                    </p>
+                </div>
+                <div class="ingredientes">
+                    <h3>Ingredientes</h3>
+                    <ul>
+                        <li>1 taza de agua</li>
+                        <li>1 taza de horchata</li>
+                        <li>1 cucharada de azúcar</li>
+                        <li>1 cucharada de miel</li>
+                    </ul>
+                </div>
+                <div class="descripcion-receta">
+                    <p>
+                        En esta sección encontrarás una amplia variedad de recetas de cocina originarias de la región
+                        de la
+                        Horcha en la provincia de Mendoza, Argentina. Desde deliciosas recetas de carne hasta
+                        postres
+                        irresistibles, cada plato está diseñado para deleitar tu paladar y satisfacer tus antojos.
+                    </p>
+                </div>
+                <div class="imagen">
+                    <img src="imagenes/agua de horchata.jpg">
+                </div>
+            </div>
+            <div class="lista-recetas">
+                <div class="carta">
+                    <div class="image">
+                        <img src="imagenes/agua de horchata.jpg">
+                    </div>
+                    <div class="titulo">
+                        Agua de horchata
+                    </div>
+                    <div class="descripcion">
+                        Horchata es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina. Es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina.
+                    </div>
+                </div>
+                <div class="carta">
+                    <div class="image">
+                        <img src="imagenes/agua de horchata.jpg">
+                    </div>
+                    <div class="titulo">
+                        Agua de horchata
+                    </div>
+                    <div class="descripcion">
+                        Horchata es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina. Es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina.
+                    </div>
+                </div>
+                <div class="carta">
+                    <div class="image">
+                        <img src="imagenes/agua de horchata.jpg">
+                    </div>
+                    <div class="titulo">
+                        Agua de horchata
+                    </div>
+                    <div class="descripcion">
+                        Horchata es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina. Es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina.
+                    </div>
+                </div>
+                <div class="carta">
+                    <div class="image">
+                        <img src="imagenes/agua de horchata.jpg">
+                    </div>
+                    <div class="titulo">
+                        Agua de horchata
+                    </div>
+                    <div class="descripcion">
+                        Horchata es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina. Es una bebida alcohólica originaria de la región de la Horcha en la provincia de
+                        Mendoza,
+                        Argentina.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
